@@ -1,8 +1,4 @@
-<div align="center">
-  <img src="assets/banner.svg" alt="Vektor" width="100%" />
-</div>
-
-<br />
+# Vektor
 
 Strength training tracker and daily meal planner built to keep workouts, overload numbers, and groceries in one place.
 
