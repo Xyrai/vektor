@@ -6,6 +6,10 @@
 
 Strength training tracker and daily meal planner built to keep workouts, overload numbers, and groceries in one place.
 
+<div align="center">
+  <img src="assets/preview.png" alt="Vektor App Preview" width="100%" />
+</div>
+
 ### What it does
 
 - **Workout logging** for sets, reps, load progression, rest timers, and personal records.
