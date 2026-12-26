@@ -1,0 +1,24 @@
+{
+  "name": "Vektor - PowerBlock V-Taper & Strength",
+  "short_name": "Vektor",
+  "description": "PowerBlock dumbbell V-taper aesthetics, high-rep pushup mastery, and functional strength tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
