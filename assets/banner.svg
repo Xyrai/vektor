@@ -1,91 +1,40 @@
-<svg width="960" height="260" viewBox="0 0 960 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="960" height="220" viewBox="0 0 960 220" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="vekBg" x1="0" y1="0" x2="960" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101b"/>
-      <stop offset="100%" stop-color="#131b2e"/>
-    </linearGradient>
-    <linearGradient id="vekGlow" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-    </linearGradient>
-    <clipPath id="vekClip">
-      <rect x="2" y="2" width="956" height="256" rx="14"/>
+    <clipPath id="c">
+      <rect width="960" height="220" rx="10"/>
     </clipPath>
+    <linearGradient id="pulseGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
     <style>
-      @keyframes drawCurve {
-        0% { stroke-dashoffset: 380; }
-        55% { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: 0; }
+      @keyframes travel {
+        0% { transform: translateX(-260px); }
+        100% { transform: translateX(960px); }
       }
-      @keyframes pulseNode {
-        0%, 100% { r: 5; opacity: 1; }
-        50% { r: 8; opacity: 0.45; }
-      }
-      @keyframes barBreath {
-        0%, 100% { width: 132px; }
-        50% { width: 164px; }
-      }
-      .curve {
-        stroke-dasharray: 380;
-        animation: drawCurve 4.8s ease-in-out infinite;
-      }
-      .node-pulse { animation: pulseNode 2.2s ease-in-out infinite; }
-      .macro-bar { animation: barBreath 5s ease-in-out infinite; }
+      .beam { animation: travel 6.5s linear infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#vekClip)">
-    <rect x="2" y="2" width="956" height="256" rx="14" fill="url(#vekBg)" stroke="#1f2c47" stroke-width="2"/>
-    <line x1="2" y1="52" x2="958" y2="52" stroke="#1b2640" stroke-width="1"/>
-    <line x1="560" y1="52" x2="560" y2="258" stroke="#1b2640" stroke-width="1"/>
+  <g clip-path="url(#c)">
+    <rect width="960" height="220" fill="#0d111a"/>
+    <rect x="0.5" y="0.5" width="959" height="219" rx="10" stroke="#1e2739"/>
 
-    <!-- Top header -->
-    <text x="34" y="32" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="2.8" fill="#f8fafc">VEKTOR</text>
-    <text x="128" y="32" font-family="Consolas, monospace" font-size="10.5" fill="#64748b">TRAINING LOG / OVERLOAD / NUTRITION</text>
-    <text x="926" y="32" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#38bdf8">SESSION READY</text>
+    <!-- Single quiet precision baseline + subtle travelling cyan light -->
+    <line x1="0" y1="186" x2="960" y2="186" stroke="#1c2536" stroke-width="1"/>
+    <rect class="beam" x="0" y="185" width="260" height="2" fill="url(#pulseGrad)"/>
 
-    <!-- Left mark & typography -->
-    <g transform="translate(34, 80)">
-      <rect x="0" y="0" width="82" height="82" rx="18" fill="#131c31" stroke="#28395d" stroke-width="1.5"/>
-      <path d="M18 20 L41 64 L64 20" stroke="#f8fafc" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M30 22 L41 44 L52 22" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-      <text x="104" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1" fill="#f8fafc">Vektor</text>
-      <text x="104" y="61" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#94a3b8">Track sets, progressive overload, macros, and weekly groceries.</text>
-
-      <!-- Animated macro bars -->
-      <g transform="translate(104, 86)" font-family="Consolas, monospace" font-size="10.5">
-        <text x="0" y="9" fill="#38bdf8">PROTEIN</text>
-        <rect x="64" y="1" width="180" height="8" rx="4" fill="#1a253d"/>
-        <rect class="macro-bar" x="64" y="1" width="144" height="8" rx="4" fill="url(#vekGlow)"/>
-        <text x="256" y="9" fill="#cbd5e1">180g</text>
-
-        <text x="0" y="29" fill="#818cf8">VOLUME</text>
-        <rect x="64" y="21" width="180" height="8" rx="4" fill="#1a253d"/>
-        <rect x="64" y="21" width="152" height="8" rx="4" fill="#818cf8"/>
-        <text x="256" y="29" fill="#cbd5e1">+12.4%</text>
-      </g>
+    <!-- Vektor emblem -->
+    <g transform="translate(64, 62)">
+      <path d="M8 14 L38 72 L68 14" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M23 16 L38 45 L53 16" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
-    <!-- Right live overload chart -->
-    <g transform="translate(592, 76)">
-      <rect x="0" y="0" width="334" height="156" rx="10" fill="#0e1524" stroke="#223150" stroke-width="1.2"/>
-      <text x="16" y="24" font-family="Consolas, monospace" font-size="10" fill="#64748b">PROGRESSIVE OVERLOAD · 8 WEEKS</text>
-      <text x="318" y="24" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#38bdf8">PR TRACKING</text>
-
-      <!-- Grid lines -->
-      <line x1="16" y1="54" x2="318" y2="54" stroke="#18233b" stroke-width="1"/>
-      <line x1="16" y1="88" x2="318" y2="88" stroke="#18233b" stroke-width="1"/>
-      <line x1="16" y1="122" x2="318" y2="122" stroke="#18233b" stroke-width="1"/>
-
-      <!-- Animated overload polyline -->
-      <path class="curve" d="M24 128 L72 116 L118 118 L166 94 L214 82 L262 66 L306 46" stroke="url(#vekGlow)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle class="node-pulse" cx="306" cy="46" r="5" fill="#38bdf8"/>
-      <circle cx="306" cy="46" r="3.5" fill="#f8fafc"/>
-
-      <text x="16" y="144" font-family="Consolas, monospace" font-size="10" fill="#64748b">WK 1</text>
-      <text x="158" y="144" font-family="Consolas, monospace" font-size="10" fill="#64748b">WK 4</text>
-      <text x="292" y="144" font-family="Consolas, monospace" font-size="10" fill="#94a3b8">WK 8</text>
+    <!-- Wordmark -->
+    <g transform="translate(168, 74)">
+      <text x="0" y="42" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="4" fill="#f8fafc">VEKTOR</text>
+      <text x="2" y="74" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8190a8">Strength training log and daily meal planner</text>
     </g>
   </g>
 </svg>
